@@ -1,0 +1,45 @@
+{
+  "sample30": {
+    "TOP": {
+      "final_model": "Ridge",
+      "acc_win_dMCI": 0.6,
+      "AUC_win_dMCI": 0.6355555555555555
+    },
+    "JUNGLE": {
+      "final_model": "Ridge",
+      "acc_win_dMCI": 0.7333333333333333,
+      "AUC_win_dMCI": 0.7466666666666666
+    },
+    "MIDDLE": {
+      "final_model": "Ridge",
+      "acc_win_dMCI": 0.6333333333333333,
+      "AUC_win_dMCI": 0.6888888888888889
+    },
+    "BOTTOM": {
+      "final_model": "Ridge",
+      "acc_win_dMCI": 0.7,
+      "AUC_win_dMCI": 0.7644444444444445
+    },
+    "SUM_4LANES": {
+      "acc_win_dMCI": 0.9,
+      "AUC_win_dMCI": 0.9822222222222222
+    }
+  },
+  "mid21k": {
+    "final_model": "LightGBM",
+    "games": 21575,
+    "one_side_challenger_games": 17678,
+    "P(challenger MCI > opponent MCI)": 0.6406267677339066,
+    "binom_p": 4.5879920470063e-310,
+    "challenger_actual_winrate_in_those_games": 0.5471207150130105,
+    "AUC_win_dMCI": 0.6757718903761365,
+    "acc_win_dMCI": 0.6255388180764774,
+    "split_half_r": 0.7983684055975879,
+    "spearman_brown": 0.8878808180933255,
+    "split_half_players": 168,
+    "players_20plus": 168,
+    "tau2": 0.12722377747283148,
+    "spearman_MCIshrunk_winrate": 0.3670053574082796,
+    "spearman_p": 9.917860767299646e-07
+  }
+}
