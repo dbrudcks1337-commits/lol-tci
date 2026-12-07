@@ -3,7 +3,7 @@ TCI 활용 분석
 ------------
 최종 모델의 OOF(교차검증 밖) 예측값을 TCI 로 사용한다. (자기 게임을 학습에 쓰지 않은 값)
 
-1) MCI(Match Contribution Index): 게임 내 분 단위 TCI 평균을 전체 기준 평균 1, 표준편차 1로 변환
+1) 게임 평균 TCI (코드 변수명 MCI): 게임 내 분 단위 TCI 평균을 전체 기준 평균 1, 표준편차 1로 변환
 2) 타당성
    - 챌린저 vs 비챌린저 판별: 한쪽만 챌린저인 게임에서 챌린저의 MCI가 더 높은 비율
    - 승패: ΔMCI 의 승패 AUC, MCI 10분위별 승률
@@ -134,8 +134,8 @@ def mid21k_analysis(summary):
                     s=12 + p50["n"] / 4, edgecolor="white", linewidth=0.8, vmin=0.4, vmax=0.65)
     ax.axvline(1, color=ps.TEXT2, lw=1, ls="--")
     cb = fig.colorbar(sc, ax=ax, shrink=0.8); cb.set_label("승률")
-    ax.set_xlabel("평균 MCI (기여 수준)"); ax.set_ylabel("MCI 표준편차 (기복)")
-    ax.set_title(f"챌린저 미드라이너 MCI 프로파일 (50게임 이상, n={len(p50)})", loc="left")
+    ax.set_xlabel("게임 평균 TCI의 평균 (기여 수준, 1 = 평균)"); ax.set_ylabel("게임 평균 TCI의 표준편차 (기복)")
+    ax.set_title(f"챌린저 소환사(미드) TCI 프로파일 (50게임 이상, n={len(p50)})", loc="left")
     fig.tight_layout(); fig.savefig(FIGS / "fig_mid21k_player_profile.png"); plt.close(fig)
 
     # 그림 2: MCI 10분위별 승률
@@ -145,9 +145,9 @@ def mid21k_analysis(summary):
     for x, v in zip(dec["decile"], dec["winrate"] * 100):
         if x in (1, 5, 10):
             ax.text(x, v + 1, f"{v:.0f}%", ha="center", color=ps.TEXT, fontsize=9)
-    ax.set_xticks(range(1, 11)); ax.set_xlabel("MCI 10분위 (1=하위 10%)")
+    ax.set_xticks(range(1, 11)); ax.set_xlabel("게임 평균 TCI 10분위 (1=하위 10%)")
     ax.set_ylabel("승률 (%)"); ax.set_ylim(0, 100)
-    ax.set_title("MCI 10분위별 실제 승률 (미드 21,575게임)", loc="left")
+    ax.set_title("게임 평균 TCI 10분위별 실제 승률 (미드 21,575게임)", loc="left")
     fig.tight_layout(); fig.savefig(FIGS / "fig_mid21k_decile_winrate.png"); plt.close(fig)
 
 
