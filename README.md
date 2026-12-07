@@ -2,7 +2,6 @@
 
 > 신구대학교 AI데이터과 · 유경찬
 > 4대 라인(TOP · JUNGLE · MIDDLE · BOTTOM)별 타임라인 기여도 지수(TCI)를 지도학습으로 설계하고, 소환사 실력 평가에 활용하는 방법을 제안한다.
-> 발표 스크립트와 예상 질문: [`presentation/script.md`](presentation/script.md)
 
 ## 1. 개 요
 
@@ -284,7 +283,7 @@ TCI로만 매긴 등급이 실제 승률과 같은 순서로 정렬된다(소환
 │   ├── figures.py, plot_style.py
 ├── results/                  # 실험 결과 CSV/JSON (OOF 예측 포함)
 ├── figures/                  # 보고서 그림
-└── presentation/script.md    # 발표 스크립트·예상 질문
+└── presentation/             # 발표 자료 (PDF)
 ```
 
 **실행 방법**
